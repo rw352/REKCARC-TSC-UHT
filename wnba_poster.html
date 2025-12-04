@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WNBA Game Report: Fever vs Wings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fever-blue: #041E42;
+            --fever-red: #C8102E;
+            --fever-gold: #FFB71B;
+            --wings-green: #C4D600;
+            --wings-blue: #0C2340; /* Navy */
+            --bg-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.8);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .poster-container {
+            width: 1200px;
+            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            border: 2px solid #444;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            position: relative;
+            overflow: hidden;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Background overlay for texture */
+        .poster-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 10px;
+            text-shadow: 4px 4px 10px var(--shadow-color);
+            letter-spacing: 2px;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 40px;
+            padding: 0 50px;
+            box-sizing: border-box;
+        }
+
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 300px;
+        }
+
+        .team-logo {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+            margin-bottom: 15px;
+        }
+
+        .team-name {
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 6px var(--shadow-color);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .team-name-en {
+            font-size: 1.2rem;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px var(--shadow-color);
+            color: #ccc;
+        }
+
+        .team-record {
+            font-size: 1.2rem;
+            margin-top: 5px;
+            color: #aaa;
+            text-shadow: 2px 2px 4px var(--shadow-color);
+        }
+
+        .score-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .score {
+            font-size: 7rem;
+            font-weight: 900;
+            line-height: 1;
+            text-shadow: 5px 5px 15px var(--shadow-color);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .score-fever {
+            color: var(--fever-gold);
+            -webkit-text-stroke: 2px var(--fever-blue);
+        }
+
+        .score-wings {
+            color: var(--wings-green);
+            -webkit-text-stroke: 2px var(--wings-blue);
+        }
+
+        .vs {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #888;
+            font-style: italic;
+            text-shadow: 3px 3px 6px var(--shadow-color);
+        }
+
+        .stats-table {
+            width: 90%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-shadow: 2px 2px 4px var(--shadow-color);
+        }
+
+        .stats-table th {
+            background-color: rgba(0,0,0,0.3);
+            font-weight: 700;
+            color: #ddd;
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        .stats-table td {
+            font-weight: 600;
+        }
+
+        .stats-label {
+            color: #fff;
+            font-weight: 400;
+        }
+
+        .stats-fever {
+            color: var(--fever-gold);
+        }
+
+        .stats-wings {
+            color: var(--wings-green);
+        }
+        
+        .winner {
+            color: #fff;
+            position: relative;
+        }
+        
+        .winner::after {
+            content: "◀";
+            position: absolute;
+            right: -20px;
+            font-size: 0.8em;
+            color: var(--fever-red);
+        }
+
+        .game-meta {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #ccc;
+            text-shadow: 2px 2px 4px var(--shadow-color);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            width: 80%;
+        }
+
+        .meta-row {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo {
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Utility for text shadow on everything */
+        * {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5); 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <div class="content">
+            <header class="header">
+                <div class="title">比赛战报</div>
+            </header>
+
+            <div class="scoreboard">
+                <!-- Indiana Fever -->
+                <div class="team">
+                    <!-- Placeholder Logo -->
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/97/Indiana_Fever_logo.svg/200px-Indiana_Fever_logo.svg.png" alt="Indiana Fever Logo" class="team-logo" onerror="this.src='https://placehold.co/150x150/041E42/FFB71B?text=Fever'">
+                    <div class="team-name">印第安纳狂热</div>
+                    <div class="team-name-en">Indiana Fever</div>
+                    <div class="team-record">16-12</div>
+                </div>
+
+                <!-- Score -->
+                <div class="score-container">
+                    <div class="score score-fever">88</div>
+                    <div class="vs">VS</div>
+                    <div class="score score-wings">78</div>
+                </div>
+
+                <!-- Dallas Wings -->
+                <div class="team">
+                    <!-- Placeholder Logo -->
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/ba/Dallas_Wings_logo.svg/200px-Dallas_Wings_logo.svg.png" alt="Dallas Wings Logo" class="team-logo" onerror="this.src='https://placehold.co/150x150/C4D600/0C2340?text=Wings'">
+                    <div class="team-name">达拉斯飞翼</div>
+                    <div class="team-name-en">Dallas Wings</div>
+                    <div class="team-record">8-21</div>
+                </div>
+            </div>
+
+            <!-- Stats Table -->
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">印第安纳狂热</th>
+                        <th style="width: 40%;">统计数据</th>
+                        <th style="width: 30%;">达拉斯飞翼</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="stats-fever">36 (18/38)</td>
+                        <td class="stats-label">禁区得分</td>
+                        <td class="stats-wings">34 (17/33)</td>
+                    </tr>
+                    <tr>
+                        <td class="stats-fever">14 (6/12)</td>
+                        <td class="stats-label">二次进攻得分</td>
+                        <td class="stats-wings">5 (2/2)</td>
+                    </tr>
+                    <tr>
+                        <td class="stats-fever">14 (6/8)</td>
+                        <td class="stats-label">快攻得分</td>
+                        <td class="stats-wings">10 (4/10)</td>
+                    </tr>
+                    <tr>
+                        <td class="stats-fever">13</td>
+                        <td class="stats-label">最大领先</td>
+                        <td class="stats-wings">2</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="display: flex; justify-content: space-around; width: 80%; margin-bottom: 20px; font-size: 1.1rem; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 5px;">
+                <span>领先变化: <strong>3</strong> 次</span>
+                <span>打平次数: <strong>7</strong> 次</span>
+            </div>
+
+            <div class="game-meta">
+                <div class="meta-row">
+                    <span>📅 2025年8月1日 星期五</span>
+                </div>
+                <div class="meta-row">
+                    <span>📍 American Airlines Center, Dallas, TX</span>
+                </div>
+            </div>
+
+            <div class="footer-logo">
+                WNBA OFFICIAL GAME REPORT
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
